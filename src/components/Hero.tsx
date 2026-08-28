@@ -35,7 +35,7 @@ function Hero() {
             </a>
 
             <a
-              href="https://github.com/"
+              href="https://github.com/Eduardo-gif-beep/"
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-lg border border-white/20 px-6 py-3 font-medium text-white transition hover:bg-white/10"
