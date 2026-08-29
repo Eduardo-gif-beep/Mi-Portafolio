@@ -20,113 +20,320 @@ type Token = {
 }
 
 const files: Record<FileName, Token[][]> = {
-  "About.tsx": [
-    [{ text: "function", color: "text-[var(--c-purple)]" }, { text: " About() {" }],
-    [{ text: "" }],
-    [{ text: "  const", color: "text-[var(--c-purple)]" }, { text: " developer = {" }],
-    [{ text: '    name: ' }, { text: '"Sixto Eduardo Amador"', color: "text-[var(--c-primary)]" }, { text: "," }],
-    [{ text: '    role: ' }, { text: '"Full Stack Developer"', color: "text-[var(--c-primary)]" }, { text: "," }],
-    [{ text: '    location: ' }, { text: '"Aguascalientes, Mexico"', color: "text-[var(--c-primary)]" }, { text: "," }],
-    [{ text: "  }" }],
-    [{ text: "" }],
-    [{ text: "  const", color: "text-[var(--c-purple)]" }, { text: " profile = {" }],
-    [{ text: '    focus: ' }, { text: '"Web Development"', color: "text-[var(--c-primary)]" }, { text: "," }],
-    [{ text: '    interests: ' }, { text: '"Building useful digital products"', color: "text-[var(--c-primary)]" }, { text: "," }],
-    [{ text: '    mindset: ' }, { text: '"Always learning"', color: "text-[var(--c-primary)]" }, { text: "," }],
-    [{ text: "  }" }],
-    [{ text: "" }],
-    [{ text: "  const", color: "text-[var(--c-purple)]" }, { text: " education = {" }],
-    [{ text: '    degree: ' }, { text: '"Software Development Engineering"', color: "text-[var(--c-primary)]" }, { text: "," }],
-    [{ text: '    university: ' }, { text: '"Universidad Tecnológica El Retoño"', color: "text-[var(--c-primary)]" }, { text: "," }],
-    [{ text: "  }" }],
-    [{ text: "" }],
-    [{ text: "  const", color: "text-[var(--c-purple)]" }, { text: " experience = {" }],
-    [{ text: '    company: ' }, { text: '"INEGI"', color: "text-[var(--c-primary)]" }, { text: "," }],
-    [{ text: '    project: ' }, { text: '"SIGI"', color: "text-[var(--c-primary)]" }, { text: "," }],
-    [{ text: '    role: ' }, { text: '"Full Stack Developer"', color: "text-[var(--c-primary)]" }, { text: "," }],
-    [{ text: "  }" }],
-    [{ text: "" }],
-    [{ text: "  return", color: "text-[var(--c-purple)]" }, { text: " developer" }],
-    [{ text: "}" }],
-  ],
 
-  "Skills.tsx": [
-    [{ text: "const", color: "text-[var(--c-purple)]" }, { text: " skills = {" }],
-    [{ text: "" }],
-    [{ text: "  languages: [" }],
-    [{ text: '    "Python"', color: "text-[var(--c-primary)]" }, { text: ", " }, { text: '"TypeScript"', color: "text-[var(--c-primary)]" }],
-    [{ text: '    "JavaScript"', color: "text-[var(--c-primary)]" }, { text: ", " }, { text: '"Java"', color: "text-[var(--c-primary)]" }],
-    [{ text: '    "C#"', color: "text-[var(--c-primary)]" }],
-    [{ text: "  ]," }],
-    [{ text: "" }],
-    [{ text: "  frontend: [" }],
-    [{ text: '    "React"', color: "text-[var(--c-primary)]" }, { text: ", " }, { text: '"React Native"', color: "text-[var(--c-primary)]" }],
-    [{ text: '    "Tailwind CSS"', color: "text-[var(--c-primary)]" }, { text: ", " }, { text: '"HTML / CSS"', color: "text-[var(--c-primary)]" }],
-    [{ text: "  ]," }],
-    [{ text: "" }],
-    [{ text: "  backend: [" }],
-    [{ text: '    "FastAPI"', color: "text-[var(--c-primary)]" }, { text: ", " }, { text: '"Node.js"', color: "text-[var(--c-primary)]" }],
-    [{ text: '    "Express.js"', color: "text-[var(--c-primary)]" }],
-    [{ text: "  ]," }],
-    [{ text: "" }],
-    [{ text: "  databases: [" }],
-    [{ text: '    "PostgreSQL"', color: "text-[var(--c-primary)]" }, { text: ", " }, { text: '"MySQL"', color: "text-[var(--c-primary)]" }],
-    [{ text: '    "MongoDB"', color: "text-[var(--c-primary)]" }],
-    [{ text: "  ]," }],
-    [{ text: "" }],
-    [{ text: "  tools: [" }],
-    [{ text: '    "Git"', color: "text-[var(--c-primary)]" }, { text: ", " }, { text: '"Docker"', color: "text-[var(--c-primary)]" }],
-    [{ text: '    "Unity"', color: "text-[var(--c-primary)]" }, { text: ", " }, { text: '"Figma"', color: "text-[var(--c-primary)]" }],
-    [{ text: "  ]," }],
-    [{ text: "" }],
-    [{ text: "}" }],
-  ],
+"About.tsx": [
+  [{ text: "const", color: "text-[var(--c-purple)]" }, { text: " developer = {" }],
+  [{ text: "" }],
 
-  "Projects.tsx": [
-    [{ text: "const", color: "text-[var(--c-purple)]" }, { text: " projects = [" }],
-    [{ text: "" }],
+  // Identity
+  [{ text: "  // About me" }],
+  [{ text: "  {" }],
 
-    [{ text: "  {" }],
-    [{ text: '    name: ' }, { text: '"SIGI"', color: "text-[var(--c-primary)]" }, { text: "," }],
-    [{ text: '    organization: ' }, { text: '"INEGI"', color: "text-[var(--c-primary)]" }, { text: "," }],
-    [{ text: '    type: ' }, { text: '"Professional"', color: "text-[var(--c-primary)]" }, { text: "," }],
-    [{ text: "" }],
+  [{ text: '    name: ' }, { text: '"Sixto Eduardo Amador"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '    role: ' }, { text: '"Full Stack Developer"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '    location: ' }, { text: '"Aguascalientes, Mexico"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: "" }],
 
-    [{ text: "    description:" }],
-    [{ text: '      "Platform for project management and evaluation."', color: "text-[var(--c-primary)]" }],
-    [{ text: "" }],
+  [{ text: "    profile:" }],
+  [{
+    text: '      "Software Development Engineering graduate with"',
+    color: "text-[var(--c-primary)]"
+  }],
+  [{
+    text: '      "practical experience building web applications."',
+    color: "text-[var(--c-primary)]"
+  }],
+  [{
+    text: '      "Interested in creating useful and reliable software."',
+    color: "text-[var(--c-primary)]"
+  }],
+  [{ text: "  }," }],
+  [{ text: "" }],
 
-    [{ text: "    stack: [" }],
-    [{ text: '      "React"', color: "text-[var(--c-primary)]" }, { text: ", " }, { text: '"FastAPI"', color: "text-[var(--c-primary)]" }],
-    [{ text: '      "PostgreSQL"', color: "text-[var(--c-primary)]" }],
-    [{ text: "    ]," }],
-    [{ text: "  }," }],
-    [{ text: "" }],
+  // Education
+  [{ text: "  // Education" }],
+  [{ text: "  education: [" }],
 
-    [{ text: "  {" }],
-    [{ text: '    name: ' }, { text: '"Virtual Reality"', color: "text-[var(--c-primary)]" }, { text: "," }],
-    [{ text: '    type: ' }, { text: '"Academic"', color: "text-[var(--c-primary)]" }, { text: "," }],
-    [{ text: "" }],
+  [{ text: "    {" }],
+  [{
+    text: '      degree: "Ingeniería en Desarrollo y Gestión de Software"',
+    color: "text-[var(--c-primary)]"
+  }, { text: "," }],
+  [{
+    text: '      institution: "Universidad Tecnológica El Retoño"',
+    color: "text-[var(--c-primary)]"
+  }, { text: "," }],
+  [{ text: '      period: "2025 - 2026"' }, { text: "," }],
+  [{ text: "    }," }],
 
-    [{ text: "    description:" }],
-    [{ text: '      "Educational experience developed with virtual reality."', color: "text-[var(--c-primary)]" }],
-    [{ text: "" }],
+  [{ text: "    {" }],
+  [{
+    text: '      degree: "TSU en Desarrollo de Software Multiplataforma"',
+    color: "text-[var(--c-primary)]"
+  }, { text: "," }],
+  [{
+    text: '      institution: "Universidad Tecnológica El Retoño"',
+    color: "text-[var(--c-primary)]"
+  }, { text: "," }],
+  [{ text: '      period: "2022 - 2024"' }, { text: "," }],
+  [{ text: "    }" }],
 
-    [{ text: "    stack: [" }],
-    [{ text: '      "Unity"', color: "text-[var(--c-primary)]" }, { text: ", " }, { text: '"C#"', color: "text-[var(--c-primary)]" }],
-    [{ text: "    ]," }],
-    [{ text: "  }," }],
-    [{ text: "" }],
+  [{ text: "  ]," }],
+  [{ text: "" }],
 
-    [{ text: "  {" }],
-    [{ text: '    name: ' }, { text: '"Portfolio"', color: "text-[var(--c-primary)]" }, { text: "," }],
-    [{ text: '    type: ' }, { text: '"Personal"', color: "text-[var(--c-primary)]" }, { text: "," }],
-    [{ text: '    stack: [' }, { text: '"React"', color: "text-[var(--c-primary)]" }, { text: ", " }, { text: '"TypeScript"', color: "text-[var(--c-primary)]" }, { text: "]" }],
-    [{ text: "  }," }],
-    [{ text: "" }],
+  // Experience
+  [{ text: "  // Experience" }],
+  [{ text: "  experience: [" }],
 
-    [{ text: "]" }],
-  ],
+  [{ text: "    {" }],
+  [{ text: '      company: ' }, { text: '"INEGI"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '      project: ' }, { text: '"SIGI"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '      role: ' }, { text: '"Full Stack Developer"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '      year: 2026' }, { text: "," }],
+  [{ text: "    }," }],
+
+  [{ text: "    {" }],
+  [{ text: '      project: ' }, { text: '"Virtual Reality"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '      institution: ' }, { text: '"Universidad Tecnológica El Retoño"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '      role: ' }, { text: '"VR Developer"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '      year: 2024' }, { text: "," }],
+  [{ text: "    }" }],
+
+  [{ text: "  ]," }],
+  [{ text: "" }],
+
+  // Languages
+  [{ text: "  // Languages" }],
+  [{ text: "  languages: {" }],
+  [{ text: '    spanish: "Native"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '    english: "B2 — Cambridge"', color: "text-[var(--c-primary)]" }],
+  [{ text: "  }," }],
+  [{ text: "" }],
+
+  // Current status
+  [{ text: "  // Current status" }],
+  [{ text: '  status: "Open to opportunities"', color: "text-[var(--c-primary)]" }],
+  [{ text: "" }],
+
+  [{ text: "}" }],
+],
+
+"Skills.tsx": [
+  [{ text: "const", color: "text-[var(--c-purple)]" }, { text: " skills = {" }],
+  [{ text: "" }],
+
+  // Languages
+  [{ text: "  // Programming languages" }],
+  [{ text: "  languages: [" }],
+  [{ text: '    "Python"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '    "JavaScript"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '    "TypeScript"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '    "Java"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '    "C#"', color: "text-[var(--c-primary)]" }],
+  [{ text: "  ]," }],
+  [{ text: "" }],
+
+  // Frontend
+  [{ text: "  // Frontend development" }],
+  [{ text: "  frontend: {" }],
+  [{ text: '    framework: "React"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '    mobile: "React Native"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '    styling: "Tailwind CSS"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '    markup: "HTML5 / CSS3"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '    architecture: "SPA / Responsive UI"', color: "text-[var(--c-primary)]" }],
+  [{ text: "  }," }],
+  [{ text: "" }],
+
+  // Backend
+  [{ text: "  // Backend development" }],
+  [{ text: "  backend: {" }],
+  [{ text: '    framework: "FastAPI"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '    runtime: "Node.js"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '    framework_js: "Express.js"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '    architecture: "REST APIs"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '    authentication: "JWT"', color: "text-[var(--c-primary)]" }],
+  [{ text: "  }," }],
+  [{ text: "" }],
+
+  // Databases
+  [{ text: "  // Databases" }],
+  [{ text: "  databases: {" }],
+  [{ text: '    relational: ["PostgreSQL", "MySQL"]', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '    nosql: ["MongoDB"]', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '    orm: ["SQLAlchemy", "Mongoose"]', color: "text-[var(--c-primary)]" }],
+  [{ text: "  }," }],
+  [{ text: "" }],
+
+  // Tools
+  [{ text: "  // Development tools" }],
+  [{ text: "  tools: [" }],
+  [{ text: '    "Git"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '    "GitHub"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '    "Docker"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '    "Linux"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '    "Postman"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '    "VS Code"', color: "text-[var(--c-primary)]" }],
+  [{ text: "  ]," }],
+  [{ text: "" }],
+
+  // Practices
+  [{ text: "  // Development practices" }],
+  [{ text: "  practices: [" }],
+  [{ text: '    "REST API development"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '    "Responsive web development"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '    "Version control with Git"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '    "Database modeling"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '    "CRUD operations"', color: "text-[var(--c-primary)]" }],
+  [{ text: "  ]" }],
+  [{ text: "" }],
+
+  [{ text: "}" }],
+],
+
+"Projects.tsx": [
+  [{ text: "const", color: "text-[var(--c-purple)]" }, { text: " projects = [" }],
+  [{ text: "" }],
+
+  // ─────────────────────────────────────
+  // SIGI
+  // ─────────────────────────────────────
+
+  [{ text: "  // SIGI — Project Management & Evaluation" }],
+  [{ text: "  {" }],
+
+  [{ text: '    name: ' }, { text: '"SIGI"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '    organization: ' }, { text: '"INEGI"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '    type: ' }, { text: '"Professional"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '    year: ' }, { text: "2026", color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '    role: ' }, { text: '"Full Stack Developer"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: "" }],
+
+  [{ text: "    description:" }],
+  [{
+    text: '      "Web platform for project management, tracking"',
+    color: "text-[var(--c-primary)]"
+  }],
+  [{
+    text: '      "and evaluation of institutional projects."',
+    color: "text-[var(--c-primary)]"
+  }],
+  [{ text: "" }],
+
+  [{ text: "    features: [" }],
+  [{ text: '      "Dynamic evaluation forms"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '      "Configurable evaluation criteria"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '      "Project management and tracking"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '      "Evaluation results"', color: "text-[var(--c-primary)]" }],
+  [{ text: "    ]," }],
+  [{ text: "" }],
+
+  [{ text: "    stack: [" }],
+  [{
+    text: '      "React", "TypeScript", "Tailwind CSS",',
+    color: "text-[var(--c-primary)]"
+  }],
+  [{
+    text: '      "FastAPI", "Python", "PostgreSQL",',
+    color: "text-[var(--c-primary)]"
+  }],
+  [{
+    text: '      "SQLAlchemy", "JWT"',
+    color: "text-[var(--c-primary)]"
+  }],
+  [{ text: "    ]" }],
+
+  [{ text: "  }," }],
+  [{ text: "" }],
+
+  // ─────────────────────────────────────
+  // VIRTUAL REALITY
+  // ─────────────────────────────────────
+
+  [{ text: "  // Virtual Reality — Educational Environment" }],
+  [{ text: "  {" }],
+
+  [{ text: '    name: ' }, { text: '"Virtual Reality"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '    organization: ' }, { text: '"Universidad Tecnológica El Retoño"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '    type: ' }, { text: '"Academic"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '    year: ' }, { text: "2024", color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '    role: ' }, { text: '"VR Developer"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: "" }],
+
+  [{ text: "    description:" }],
+  [{
+    text: '      "Interactive virtual environment developed"',
+    color: "text-[var(--c-primary)]"
+  }],
+  [{
+    text: '      "for educational and learning purposes."',
+    color: "text-[var(--c-primary)]"
+  }],
+  [{ text: "" }],
+
+  [{ text: "    features: [" }],
+  [{ text: '      "Interactive virtual environment"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '      "Educational experience"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '      "VR interaction"', color: "text-[var(--c-primary)]" }],
+  [{ text: "    ]," }],
+  [{ text: "" }],
+
+  [{ text: "    stack: [" }],
+  [{
+    text: '      "Unity", "C#"',
+    color: "text-[var(--c-primary)]"
+  }],
+  [{ text: "    ]" }],
+
+  [{ text: "  }," }],
+  [{ text: "" }],
+
+  // ─────────────────────────────────────
+  // PORTFOLIO
+  // ─────────────────────────────────────
+
+  [{ text: "  // Portfolio — Personal Website" }],
+  [{ text: "  {" }],
+
+  [{ text: '    name: ' }, { text: '"Portfolio"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '    type: ' }, { text: '"Personal"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '    year: ' }, { text: "2026", color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '    status: ' }, { text: '"In development"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: "" }],
+
+  [{ text: "    description:" }],
+  [{
+    text: '      "Personal portfolio designed as an interactive"',
+    color: "text-[var(--c-primary)]"
+  }],
+  [{
+    text: '      "terminal and code editor experience."',
+    color: "text-[var(--c-primary)]"
+  }],
+  [{ text: "" }],
+
+  [{ text: "    purpose:" }],
+  [{
+    text: '      "Showcase projects, technical skills and"',
+    color: "text-[var(--c-primary)]"
+  }],
+  [{
+    text: '      "professional experience."',
+    color: "text-[var(--c-primary)]"
+  }],
+  [{ text: "" }],
+
+  [{ text: "    stack: [" }],
+  [{
+    text: '      "React", "TypeScript", "Tailwind CSS", "Vite"',
+    color: "text-[var(--c-primary)]"
+  }],
+  [{ text: "    ]" }],
+
+  [{ text: "  }" }],
+  [{ text: "" }],
+
+  [{ text: "]" }],
+],
 
   "Contact.tsx": [
     [{ text: "const", color: "text-[var(--c-purple)]" }, { text: " contact = {" }],
@@ -160,7 +367,7 @@ const files: Record<FileName, Token[][]> = {
     ],
 
     [
-      { text: "    correo: " },
+      { text: "    email: " },
       {
         text: '"lalito15632@gmail.com"',
         color: "text-[var(--c-primary)] underline underline-offset-4",
@@ -179,12 +386,13 @@ const files: Record<FileName, Token[][]> = {
     [{ text: "  ]," }],
     [{ text: "" }],
 
-    [{ text: "  status: " }, { text: '"Open to opportunities"', color: "text-[var(--c-primary)]" }, { text: "," }],
+    [{ text: '  status: "Open to opportunities"', color: "text-[var(--c-primary)]" }, { text: "," }],
     [{ text: "" }],
 
     [{ text: "}" }],
   ],
 }
+
 
 function CodeEditor({ selectedFile, setSelectedFile }: CodeEditorProps) {
   const currentFile = files[selectedFile]
