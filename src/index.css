@@ -1,5 +1,23 @@
 @import "tailwindcss";
 
+:root {
+  --c-bg: #262a2c;
+  --c-bg-alt: #1d2022;
+  --c-panel: #1f2325;
+  --c-panel-strong: #181b1d;
+  --c-border: rgba(108, 170, 227, 0.22);
+  --c-text: #dceacd;
+  --c-text-soft: #b7cbb1;
+  --c-primary: #1dce90;
+  --c-primary-deep: #1f8768;
+  --c-green: #13c619;
+  --c-purple: #464b8e;
+  --c-orange: #d39a5c;
+  --c-red: #e1491c;
+  --c-blue: #6aace3;
+  --c-cream: #dceacd;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -7,5 +25,37 @@ html {
 body {
   margin: 0;
   min-width: 320px;
-  background: #020617;
+  background:
+    radial-gradient(circle at top, rgba(70, 75, 142, 0.2), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(29, 206, 144, 0.12), transparent 30%),
+    var(--c-bg);
+  color: var(--c-text);
+  font-family: "JetBrains Mono", "Fira Code", "SFMono-Regular", "Consolas", monospace;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+::selection {
+  background: rgba(29, 206, 144, 0.35);
+  color: var(--c-cream);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--c-bg-alt);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(106, 172, 227, 0.5);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(29, 206, 144, 0.8);
 }

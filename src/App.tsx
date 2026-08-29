@@ -1,23 +1,28 @@
-import Projects from "./components/Projects"
+import { useState } from "react"
 import Hero from "./components/Hero"
-import Navbar from "./components/Navbar"
-import About from "./components/About"
-import Skills from "./components/Skills"
-import Contact from "./components/Contact"
+import CodeEditor from "./components/CodeEditor"
 import Footer from "./components/Footer"
-
+import Navbar from "./components/Navbar"
+import type { FileName } from "./types"
 
 function App() {
+  const [selectedFile, setSelectedFile] =
+    useState<FileName>("About.tsx")
+
   return (
-    <main>
-      <Navbar/>
-      <Hero />
-      <Projects />
-      <About/>
-      <Skills/>
-      <Contact/>
+    <>
+    <Navbar/>
+      <Hero
+        selectedFile={selectedFile}
+        setSelectedFile={setSelectedFile}
+      />
+
+      <CodeEditor
+        selectedFile={selectedFile}
+        setSelectedFile={setSelectedFile}
+      />
       <Footer/>
-    </main>
+    </>
   )
 }
 

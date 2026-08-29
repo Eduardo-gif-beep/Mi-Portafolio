@@ -1,0 +1,388 @@
+import type { FileName } from "../types"
+import { FileCode2, FileText, FolderCode, Mail } from "lucide-react"
+
+const fileIcons = {
+  "About.tsx": FileText,
+  "Skills.tsx": FileCode2,
+  "Projects.tsx": FolderCode,
+  "Contact.tsx": Mail,
+}
+
+type CodeEditorProps = {
+  selectedFile: FileName
+  setSelectedFile: (file: FileName) => void
+}
+
+type Token = {
+  text: string
+  color?: string
+  href?: string
+}
+
+const files: Record<FileName, Token[][]> = {
+  "About.tsx": [
+    [{ text: "function", color: "text-[var(--c-purple)]" }, { text: " About() {" }],
+    [{ text: "" }],
+    [{ text: "  const", color: "text-[var(--c-purple)]" }, { text: " developer = {" }],
+    [{ text: '    name: ' }, { text: '"Sixto Eduardo Amador"', color: "text-[var(--c-primary)]" }, { text: "," }],
+    [{ text: '    role: ' }, { text: '"Full Stack Developer"', color: "text-[var(--c-primary)]" }, { text: "," }],
+    [{ text: '    location: ' }, { text: '"Aguascalientes, Mexico"', color: "text-[var(--c-primary)]" }, { text: "," }],
+    [{ text: "  }" }],
+    [{ text: "" }],
+    [{ text: "  const", color: "text-[var(--c-purple)]" }, { text: " profile = {" }],
+    [{ text: '    focus: ' }, { text: '"Web Development"', color: "text-[var(--c-primary)]" }, { text: "," }],
+    [{ text: '    interests: ' }, { text: '"Building useful digital products"', color: "text-[var(--c-primary)]" }, { text: "," }],
+    [{ text: '    mindset: ' }, { text: '"Always learning"', color: "text-[var(--c-primary)]" }, { text: "," }],
+    [{ text: "  }" }],
+    [{ text: "" }],
+    [{ text: "  const", color: "text-[var(--c-purple)]" }, { text: " education = {" }],
+    [{ text: '    degree: ' }, { text: '"Software Development Engineering"', color: "text-[var(--c-primary)]" }, { text: "," }],
+    [{ text: '    university: ' }, { text: '"Universidad Tecnológica El Retoño"', color: "text-[var(--c-primary)]" }, { text: "," }],
+    [{ text: "  }" }],
+    [{ text: "" }],
+    [{ text: "  const", color: "text-[var(--c-purple)]" }, { text: " experience = {" }],
+    [{ text: '    company: ' }, { text: '"INEGI"', color: "text-[var(--c-primary)]" }, { text: "," }],
+    [{ text: '    project: ' }, { text: '"SIGI"', color: "text-[var(--c-primary)]" }, { text: "," }],
+    [{ text: '    role: ' }, { text: '"Full Stack Developer"', color: "text-[var(--c-primary)]" }, { text: "," }],
+    [{ text: "  }" }],
+    [{ text: "" }],
+    [{ text: "  return", color: "text-[var(--c-purple)]" }, { text: " developer" }],
+    [{ text: "}" }],
+  ],
+
+  "Skills.tsx": [
+    [{ text: "const", color: "text-[var(--c-purple)]" }, { text: " skills = {" }],
+    [{ text: "" }],
+    [{ text: "  languages: [" }],
+    [{ text: '    "Python"', color: "text-[var(--c-primary)]" }, { text: ", " }, { text: '"TypeScript"', color: "text-[var(--c-primary)]" }],
+    [{ text: '    "JavaScript"', color: "text-[var(--c-primary)]" }, { text: ", " }, { text: '"Java"', color: "text-[var(--c-primary)]" }],
+    [{ text: '    "C#"', color: "text-[var(--c-primary)]" }],
+    [{ text: "  ]," }],
+    [{ text: "" }],
+    [{ text: "  frontend: [" }],
+    [{ text: '    "React"', color: "text-[var(--c-primary)]" }, { text: ", " }, { text: '"React Native"', color: "text-[var(--c-primary)]" }],
+    [{ text: '    "Tailwind CSS"', color: "text-[var(--c-primary)]" }, { text: ", " }, { text: '"HTML / CSS"', color: "text-[var(--c-primary)]" }],
+    [{ text: "  ]," }],
+    [{ text: "" }],
+    [{ text: "  backend: [" }],
+    [{ text: '    "FastAPI"', color: "text-[var(--c-primary)]" }, { text: ", " }, { text: '"Node.js"', color: "text-[var(--c-primary)]" }],
+    [{ text: '    "Express.js"', color: "text-[var(--c-primary)]" }],
+    [{ text: "  ]," }],
+    [{ text: "" }],
+    [{ text: "  databases: [" }],
+    [{ text: '    "PostgreSQL"', color: "text-[var(--c-primary)]" }, { text: ", " }, { text: '"MySQL"', color: "text-[var(--c-primary)]" }],
+    [{ text: '    "MongoDB"', color: "text-[var(--c-primary)]" }],
+    [{ text: "  ]," }],
+    [{ text: "" }],
+    [{ text: "  tools: [" }],
+    [{ text: '    "Git"', color: "text-[var(--c-primary)]" }, { text: ", " }, { text: '"Docker"', color: "text-[var(--c-primary)]" }],
+    [{ text: '    "Unity"', color: "text-[var(--c-primary)]" }, { text: ", " }, { text: '"Figma"', color: "text-[var(--c-primary)]" }],
+    [{ text: "  ]," }],
+    [{ text: "" }],
+    [{ text: "}" }],
+  ],
+
+  "Projects.tsx": [
+    [{ text: "const", color: "text-[var(--c-purple)]" }, { text: " projects = [" }],
+    [{ text: "" }],
+
+    [{ text: "  {" }],
+    [{ text: '    name: ' }, { text: '"SIGI"', color: "text-[var(--c-primary)]" }, { text: "," }],
+    [{ text: '    organization: ' }, { text: '"INEGI"', color: "text-[var(--c-primary)]" }, { text: "," }],
+    [{ text: '    type: ' }, { text: '"Professional"', color: "text-[var(--c-primary)]" }, { text: "," }],
+    [{ text: "" }],
+
+    [{ text: "    description:" }],
+    [{ text: '      "Platform for project management and evaluation."', color: "text-[var(--c-primary)]" }],
+    [{ text: "" }],
+
+    [{ text: "    stack: [" }],
+    [{ text: '      "React"', color: "text-[var(--c-primary)]" }, { text: ", " }, { text: '"FastAPI"', color: "text-[var(--c-primary)]" }],
+    [{ text: '      "PostgreSQL"', color: "text-[var(--c-primary)]" }],
+    [{ text: "    ]," }],
+    [{ text: "  }," }],
+    [{ text: "" }],
+
+    [{ text: "  {" }],
+    [{ text: '    name: ' }, { text: '"Virtual Reality"', color: "text-[var(--c-primary)]" }, { text: "," }],
+    [{ text: '    type: ' }, { text: '"Academic"', color: "text-[var(--c-primary)]" }, { text: "," }],
+    [{ text: "" }],
+
+    [{ text: "    description:" }],
+    [{ text: '      "Educational experience developed with virtual reality."', color: "text-[var(--c-primary)]" }],
+    [{ text: "" }],
+
+    [{ text: "    stack: [" }],
+    [{ text: '      "Unity"', color: "text-[var(--c-primary)]" }, { text: ", " }, { text: '"C#"', color: "text-[var(--c-primary)]" }],
+    [{ text: "    ]," }],
+    [{ text: "  }," }],
+    [{ text: "" }],
+
+    [{ text: "  {" }],
+    [{ text: '    name: ' }, { text: '"Portfolio"', color: "text-[var(--c-primary)]" }, { text: "," }],
+    [{ text: '    type: ' }, { text: '"Personal"', color: "text-[var(--c-primary)]" }, { text: "," }],
+    [{ text: '    stack: [' }, { text: '"React"', color: "text-[var(--c-primary)]" }, { text: ", " }, { text: '"TypeScript"', color: "text-[var(--c-primary)]" }, { text: "]" }],
+    [{ text: "  }," }],
+    [{ text: "" }],
+
+    [{ text: "]" }],
+  ],
+
+  "Contact.tsx": [
+    [{ text: "const", color: "text-[var(--c-purple)]" }, { text: " contact = {" }],
+    [{ text: "" }],
+
+    [{ text: '  name: "Sixto Eduardo Amador"', color: "text-[var(--c-primary)]" }, { text: "," }],
+    [{ text: '  role: "Full Stack Developer"', color: "text-[var(--c-primary)]" }, { text: "," }],
+    [{ text: '  location: "Aguascalientes, Mexico"', color: "text-[var(--c-primary)]" }, { text: "," }],
+    [{ text: "" }],
+
+    [{ text: "  links: {" }],
+
+    [
+      { text: "    github: " },
+      {
+        text: '"github.com/Eduardo-gif-beep"',
+        color: "text-[var(--c-primary)] underline underline-offset-4",
+        href: "https://github.com/Eduardo-gif-beep",
+      },
+      { text: "," },
+    ],
+
+    [
+      { text: "    linkedin: " },
+      {
+        text: '"linkedin.com/in/sixto-eduardo-amador"',
+        color: "text-[var(--c-primary)] underline underline-offset-4",
+        href: "https://www.linkedin.com/in/sixto-eduardo-amador",
+      },
+      { text: "," },
+    ],
+
+    [
+      { text: "    correo: " },
+      {
+        text: '"lalito15632@gmail.com"',
+        color: "text-[var(--c-primary)] underline underline-offset-4",
+        href: "mailto:lalito15632@gmail.com",
+      },
+      { text: "," },
+    ],
+
+    [{ text: "  }," }],
+    [{ text: "" }],
+
+    [{ text: "  openTo: [" }],
+    [{ text: '    "Full Stack Development"', color: "text-[var(--c-primary)]" }, { text: "," }],
+    [{ text: '    "Frontend Development"', color: "text-[var(--c-primary)]" }, { text: "," }],
+    [{ text: '    "Backend Development"', color: "text-[var(--c-primary)]" }, { text: "," }],
+    [{ text: "  ]," }],
+    [{ text: "" }],
+
+    [{ text: "  status: " }, { text: '"Open to opportunities"', color: "text-[var(--c-primary)]" }, { text: "," }],
+    [{ text: "" }],
+
+    [{ text: "}" }],
+  ],
+}
+
+function CodeEditor({ selectedFile, setSelectedFile }: CodeEditorProps) {
+  const currentFile = files[selectedFile]
+
+  // Línea que simula estar seleccionada por el cursor
+  const activeLine = 2
+
+  return (
+    <section id="editor" className="px-6 py-24">
+      <div className="mx-auto w-full max-w-7xl">
+
+        <div className="overflow-hidden rounded-lg border border-[var(--c-border)] bg-[var(--c-panel-strong)] shadow-[0_0_0_1px_rgba(29,206,144,0.08)]">
+
+          {/* Terminal header */}
+          <div className="flex items-center gap-2 border-b border-[var(--c-border)] bg-[var(--c-panel)] px-5 py-3">
+
+            <span className="h-3 w-3 rounded-full bg-[var(--c-orange)]" />
+            <span className="h-3 w-3 rounded-full bg-[var(--c-red)]" />
+            <span className="h-3 w-3 rounded-full bg-[var(--c-green)]" />
+
+            <span className="ml-3 font-mono text-sm text-[var(--c-text-soft)]">
+              sixto@portfolio
+            </span>
+
+          </div>
+
+          {/* Editor content */}
+          <div className="flex min-h-[600px]">
+
+            {/* Explorer */}
+            <aside className="w-56 shrink-0 border-r border-[var(--c-border)] bg-[var(--c-panel)] p-5">
+
+              <p className="mb-5 text-xs font-semibold tracking-widest text-[var(--c-text-soft)]">
+                EXPLORER
+              </p>
+
+              <div className="space-y-2">
+
+                {Object.keys(files).map((file) => {
+                  const Icon = fileIcons[file as FileName]
+
+                  return (
+                    <button
+                      key={file}
+                      onClick={() => setSelectedFile(file as FileName)}
+                      className={`flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left font-mono text-sm transition-colors ${
+                        selectedFile === file
+                          ? "bg-[var(--c-panel-strong)] text-[var(--c-cream)]"
+                          : "text-[var(--c-text-soft)] hover:text-[var(--c-primary)]"
+                      }`}
+                    >
+                      <Icon
+                        size={15}
+                        strokeWidth={1.5}
+                      />
+
+                      {file}
+                    </button>
+                  )
+                })}
+
+              </div>
+
+            </aside>
+
+            {/* Editor */}
+            <main className="min-w-0 flex-1 bg-[var(--c-panel-strong)]">
+
+              {/* File tab */}
+              <div className="flex h-10 items-center border-b border-[var(--c-border)] bg-[var(--c-panel)]">
+
+                <div className="flex h-full items-center gap-2 border-r border-[var(--c-border)] border-t border-t-[var(--c-primary)] px-5">
+
+                  {(() => {
+                    const Icon = fileIcons[selectedFile]
+
+                    return (
+                      <Icon
+                        size={15}
+                        strokeWidth={1.5}
+                        className="text-[var(--c-text-soft)]"
+                      />
+                    )
+                  })()}
+
+                  <span className="font-mono text-sm text-[var(--c-text)]">
+                    {selectedFile}
+                  </span>
+
+                  <span className="ml-2 text-[var(--c-text-soft)] opacity-60">
+                    ×
+                  </span>
+
+                </div>
+
+              </div>
+
+              {/* Code */}
+              <div className="overflow-x-auto p-6 sm:p-8">
+
+                <div className="font-mono text-base leading-8 sm:text-lg">
+
+                  {currentFile.map((line, lineIndex) => (
+                    <div
+                      key={lineIndex}
+                      className={`flex ${
+                        lineIndex === activeLine
+                          ? "bg-[var(--c-panel)]"
+                          : ""
+                      }`}
+                    >
+
+                      {/* Line number */}
+                      <span
+                        className={`mr-8 w-8 shrink-0 select-none text-right ${
+                          lineIndex === activeLine
+                            ? "text-[var(--c-text)]"
+                            : "text-[var(--c-text-soft)] opacity-70"
+                        }`}
+                      >
+                        {lineIndex + 1}
+                      </span>
+
+                      {/* Code */}
+                      <code className="whitespace-pre text-[var(--c-cream)]">
+
+                        {line.map((token, tokenIndex) => {
+
+                          if (token.href) {
+                            return (
+                              <a
+                                key={tokenIndex}
+                                href={token.href}
+                                target={token.href.startsWith("mailto:")
+                                  ? undefined
+                                  : "_blank"
+                                }
+                                rel={
+                                  token.href.startsWith("mailto:")
+                                    ? undefined
+                                    : "noopener noreferrer"
+                                }
+                                className={token.color}
+                              >
+                                {token.text}
+                              </a>
+                            )
+                          }
+
+                          return (
+                            <span
+                              key={tokenIndex}
+                              className={token.color}
+                            >
+                              {token.text}
+                            </span>
+                          )
+                        })}
+
+                      </code>
+
+                    </div>
+                  ))}
+
+                </div>
+
+              </div>
+
+            </main>
+
+          </div>
+
+          {/* Status bar */}
+          <div className="flex items-center justify-between border-t border-[var(--c-border)] bg-[var(--c-panel)] px-4 py-2">
+
+            <div className="flex items-center gap-4 font-mono text-xs text-[var(--c-text-soft)]">
+
+              <span>
+                TypeScript React
+              </span>
+
+              <span>
+                UTF-8
+              </span>
+
+            </div>
+
+            <div className="font-mono text-xs text-[var(--c-text-soft)]">
+              Ln {activeLine + 1}, Col 1
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+  )
+}
+
+export default CodeEditor
