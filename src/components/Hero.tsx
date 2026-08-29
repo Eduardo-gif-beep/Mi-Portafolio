@@ -86,13 +86,13 @@ function Hero({ setSelectedFile }: HeroProps) {
             <span className="h-3 w-3 rounded-full bg-[var(--c-green)]" />
 
             <span className="ml-3 text-lg text-[var(--c-blue)]">
-              sixto@portfolio: ~
+              sixto@portafolio: ~
             </span>
           </div>
 
           <div className="p-4 text-lg leading-7 text-[var(--c-text-soft)] sm:p-8">
             <p>
-              <span className="text-[var(--c-purple)]">sixto@portfolio:~ ❯</span>{" "}
+              <span className="text-[var(--c-purple)]">sixto@portafolio:~ ❯</span>{" "}
               {whoamiCommand}
               {!showWhoami && <span className="animate-pulse text-[var(--c-primary)]">█</span>}
             </p>
@@ -110,19 +110,19 @@ function Hero({ setSelectedFile }: HeroProps) {
             {showWhoami && (
               <div className="mt-8">
                 <p>
-                  <span className="text-[var(--c-purple)]">sixto@portfolio:~ ❯</span>{" "}
+                  <span className="text-[var(--c-purple)]">sixto@portafolio:~ ❯</span>{" "}
                   {pwdCommand}
                   {!showPwd && <span className="animate-pulse text-[var(--c-primary)]">█</span>}
                 </p>
 
-                {showPwd && <p className="mt-2 text-[var(--c-blue)]">/home/sixto/portfolio</p>}
+                {showPwd && <p className="mt-2 text-[var(--c-blue)]">/home/sixto/portafolio</p>}
               </div>
             )}
 
             {showPwd && (
               <div className="mt-8">
                 <p>
-                  <span className="text-[var(--c-purple)]">sixto@portfolio:~ ❯</span>{" "}
+                  <span className="text-[var(--c-purple)]">sixto@portafolio:~ ❯</span>{" "}
                   {lsCommand}
                   {!showLs && <span className="animate-pulse text-[var(--c-primary)]">█</span>}
                 </p>
@@ -188,7 +188,7 @@ function Hero({ setSelectedFile }: HeroProps) {
 
             {showFinalCursor && (
               <div className="mt-8">
-                <span className="text-[var(--c-purple)]">sixto@portfolio:~ ❯</span>{" "}
+                <span className="text-[var(--c-purple)]">sixto@portafolio:~ ❯</span>{" "}
                 <span className="animate-pulse text-[var(--c-primary)]">█</span>
               </div>
             )}

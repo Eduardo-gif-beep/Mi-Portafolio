@@ -288,13 +288,13 @@ const files: Record<FileName, Token[][]> = {
   [{ text: "" }],
 
   // ─────────────────────────────────────
-  // PORTFOLIO
+  // portafolio
   // ─────────────────────────────────────
 
-  [{ text: "  // Portfolio — Personal Website" }],
+  [{ text: "  // portafolio — Personal Website" }],
   [{ text: "  {" }],
 
-  [{ text: '    name: ' }, { text: '"Portfolio"', color: "text-[var(--c-primary)]" }, { text: "," }],
+  [{ text: '    name: ' }, { text: '"portafolio"', color: "text-[var(--c-primary)]" }, { text: "," }],
   [{ text: '    type: ' }, { text: '"Personal"', color: "text-[var(--c-primary)]" }, { text: "," }],
   [{ text: '    year: ' }, { text: "2026", color: "text-[var(--c-primary)]" }, { text: "," }],
   [{ text: '    status: ' }, { text: '"In development"', color: "text-[var(--c-primary)]" }, { text: "," }],
@@ -302,7 +302,7 @@ const files: Record<FileName, Token[][]> = {
 
   [{ text: "    description:" }],
   [{
-    text: '      "Personal portfolio designed as an interactive"',
+    text: '      "Personal portafolio designed as an interactive"',
     color: "text-[var(--c-primary)]"
   }],
   [{
@@ -414,7 +414,7 @@ function CodeEditor({ selectedFile, setSelectedFile }: CodeEditorProps) {
             <span className="h-3 w-3 rounded-full bg-[var(--c-green)]" />
 
             <span className="ml-3 font-mono text-sm text-[var(--c-text-soft)]">
-              sixto@portfolio
+              sixto@portafolio
             </span>
 
           </div>

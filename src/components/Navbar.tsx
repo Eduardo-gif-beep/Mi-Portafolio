@@ -8,11 +8,11 @@ function Navbar() {
           href="#home"
           className="font-mono text-sm text-neutral-400 transition-colors hover:text-neutral-100"
         >
-          sixto@portfolio:~
+          sixto@portafolio:~
         </a>
 
         <span className="font-mono text-sm text-neutral-600">
-          ~/portfolio
+          ~/portafolio
         </span>
 
       </nav>
